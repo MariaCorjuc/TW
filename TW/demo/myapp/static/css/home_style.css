@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -44,7 +45,7 @@ header nav {
 }
 
 header nav a {
-    color: #fff; 
+    color: #fff;
     text-decoration: none;
     font-weight: bold;
 }
@@ -60,7 +61,7 @@ header nav a:hover {
     align-items: stretch;
     gap: 20px;
     margin: 40px 0;
-    flex-wrap: wrap; 
+    flex-wrap: wrap;
 }
 
 .column {
@@ -69,7 +70,7 @@ header nav a:hover {
     border-radius: 10px;
     width: 320px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    text-align: center; 
+    text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -82,8 +83,8 @@ header nav a:hover {
 }
 
 .column p {
-    margin-bottom: 25px; 
-    font-size: 15px; 
+    margin-bottom: 25px;
+    font-size: 15px;
     line-height: 1.5;
     text-align: center;
 }
@@ -91,7 +92,7 @@ header nav a:hover {
 .btn {
     display: inline-block;
     padding: 10px 20px;
-    border-radius: 6px; 
+    border-radius: 6px;
     background-color: #0f3d5b;
     color: #ffffff;
     text-decoration: none;
@@ -104,55 +105,181 @@ header nav a:hover {
     color: #ffffff;
 }
 
-footer {
+/* ===== FOOTER ===== */
+
+.site-footer {
     width: 100%;
     background-color: #0f3d5b;
-    color: #fff;
-    text-align: center;
-    padding: 20px;
+    color: white;
+    padding: 30px 8%;
     margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 60px;
 }
 
-footer a {
+.footer-left {
+    text-align: center;
+    padding-top: 10px;
+    line-height: 2;
+}
+
+.footer-left a {
     color: #3498db;
     text-decoration: none;
 }
 
-footer a:hover {
+.footer-left a:hover {
     color: white;
 }
 
-@media (max-width: 900px) {
-    main {
-        width: 100%;
-    }
-
-    .column {
-        width: 280px;
-    }
+.footer-reviews {
+    text-align: left;
+    color: white;
 }
 
+.footer-reviews h2 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.footer-reviews .review {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.footer-reviews .review span {
+    color: #3498db;
+    margin-left: 8px;
+}
+
+.footer-reviews .review p {
+    color: white;
+}
+
+.review-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.review-link:hover {
+    background-color: #1e567b;
+}
+
+/* ===== POSTS SECTION ===== */
+
+.posts-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin: 70px auto;
+    width: 100%;
+    max-width: 1200px;
+    align-items: stretch;
+}
+
+.posts-container article {
+    background-color: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.posts-container article:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+.post-title {
+    color: #0f3d5b;
+    font-size: 27px;
+    padding: 25px 25px 10px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.post-date {
+    color: #78909c;
+    font-size: 14px;
+    padding: 0 25px 20px;
+    text-align: center;
+}
+
+.img-small {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+.posts-container article > p:not(.post-date) {
+    color: #455a64;
+    font-size: 17px;
+    line-height: 1.8;
+    padding: 22px 25px;
+    flex-grow: 1;
+}
+
+/* Butonul Detalii */
+
+.details-button {
+    display: block;
+    width: fit-content;
+    margin: 10px auto 0;
+    padding: 13px 35px;
+    background-color: #0f3d5b;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.details-button:hover {
+    background-color: #287ba5;
+}
+
+/* ===== RESPONSIVE ===== */
+
 @media (max-width: 750px) {
-    main {
-        width: 100%;
-        padding: 20px 10px;
+
+    .site-footer {
+        grid-template-columns: 1fr;
+        gap: 25px;
     }
 
-    .columns {
-        flex-direction: column;
-        align-items: center;
-        gap: 15px;
-        margin: 20px 0;
+    .footer-left,
+    .footer-reviews {
+        text-align: center;
     }
 
-    .column {
-        width: 100%;
-        max-width: 350px;
+    .posts-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin: 40px auto;
+    }
+
+    .img-small {
+        height: 250px;
+    }
+
+    .post-title {
+        font-size: 23px;
     }
 
     header nav {
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
+        flex-wrap: wrap;
+        padding: 0 15px;
     }
 }
